@@ -77,7 +77,7 @@ function page_(title, message, isError) {
     'main{max-width:560px;background:#121a2d;border:1px solid #26334d;border-radius:16px;padding:32px}' +
     'h1{color:' + color + ';margin-top:0}p{color:#aab5ca}.btn{display:inline-block;margin-top:16px;padding:11px 18px;background:#70e1c1;color:#07151a;text-decoration:none;border-radius:8px;font-weight:700}' +
     '</style></head><body><main><h1>' + safeTitle + '</h1><p>' + safeMessage + '</p><a class="btn" href="' + SITE_URL + '">Return to portfolio</a></main></body></html>';
-  return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return HtmlService.createHtmlOutput(html);
 }
 
 function escapeHtml_(value) {
