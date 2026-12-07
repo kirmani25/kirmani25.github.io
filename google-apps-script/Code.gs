@@ -79,9 +79,9 @@ function page_(title, message, isError) {
   });
   const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + safeTitle + ' | Shah ZAK.</title></head><body>' +
-    '<script>window.parent.postMessage(' + payload + ', "*");<\\/script>' +
+    '<script>window.parent.postMessage(' + payload + ', "*");</script>' +
     '<p>' + safeMessage + '</p></body></html>';
-  return HtmlService.createHtmlOutput(html);
+  return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function escapeHtml_(value) {
