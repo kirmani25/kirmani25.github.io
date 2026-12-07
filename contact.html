@@ -77,9 +77,9 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-a
 <div class="form-grid">
 <div class="field"><label for="visitor-name">Your name</label><input id="visitor-name" type="text" name="name" placeholder="How should I address you?" autocomplete="name" required></div>
 <div class="field"><label for="visitor-email">Email address</label><input id="visitor-email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required></div>
-<div class="field full"><label for="visitor-company">Company / organization <span style="color:var(--muted);font-weight:400">(optional)</span></label><input id="visitor-company" type="text" name="company" placeholder="Your company name"></div>
-<div class="field full"><label for="visitor-subject">What can I help you with?</label><select id="visitor-subject" name="enquiry_type" required><option value="" selected disabled>Select a service or enquiry</option><option>Microsoft 365 administration</option><option>Remote IT support / Helpdesk</option><option>Email migration &amp; security</option><option>Cloud infrastructure &amp; VMware</option><option>Other enquiry</option></select></div>
-<div class="field full"><label for="visitor-message">Your message</label><textarea id="visitor-message" name="message" placeholder="Tell me a little about the support or project you're looking for..." required></textarea></div>
+<div class="field full"><label for="visitor-company">Company / organization <span style="color:var(--muted);font-weight:400">(optional)</span></label><input id="visitor-company" type="text" name="company" autocomplete="organization" placeholder="Your company name"></div>
+<div class="field full"><label for="visitor-subject">What can I help you with?</label><select id="visitor-subject" name="enquiry_type" autocomplete="off" required><option value="" selected disabled>Select a service or enquiry</option><option>Microsoft 365 administration</option><option>Remote IT support / Helpdesk</option><option>Email migration &amp; security</option><option>Cloud infrastructure &amp; VMware</option><option>Other enquiry</option></select></div>
+<div class="field full"><label for="visitor-message">Your message</label><textarea id="visitor-message" name="message" autocomplete="off" placeholder="Tell me a little about the support or project you're looking for..." required></textarea></div>
 </div>
 <div class="form-actions"><button class="btn" type="submit">Send message →</button><p class="form-note">Your email address will only be used to respond to your enquiry.</p></div>
 </form>
@@ -108,22 +108,50 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-a
   const submit = form.querySelector('button[type="submit"]');
   const originalLabel = submit.textContent;
 
-  form.addEventListener('submit', function(){
-    submit.disabled = true;
-    submit.textContent = 'Sending…';
-  });
+  let awaitingResponse = false;
+  let responseTimer = null;
 
-  window.addEventListener('message', function(event){
-    if (event.source !== frame.contentWindow || !event.data || event.data.type !== 'portfolio-contact-result') return;
-    const ok = event.data.success === true;
-    title.textContent = ok ? 'Message sent' : (event.data.title || 'Unable to send');
-    message.textContent = event.data.message || (ok ? 'Thank you for getting in touch.' : 'Please try again later.');
+  function showResult(ok, resultTitle, resultMessage) {
+    if (!awaitingResponse) return;
+    awaitingResponse = false;
+    if (responseTimer) window.clearTimeout(responseTimer);
+    title.textContent = resultTitle;
+    message.textContent = resultMessage;
     icon.textContent = ok ? '✓' : '!';
     icon.style.color = ok ? 'var(--accent)' : '#fca5a5';
     modal.classList.add('show');
     document.getElementById('modal-ok').focus();
     submit.disabled = false;
     submit.textContent = originalLabel;
+  }
+
+  form.addEventListener('submit', function(){
+    awaitingResponse = true;
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    // Fallback: Apps Script may redirect the iframe response, preventing
+    // its postMessage event from reaching this page in some browsers.
+    responseTimer = window.setTimeout(function(){
+      showResult(false, 'Still processing', 'Your form was submitted, but the confirmation took too long. Please check your email before submitting again.');
+    }, 20000);
+  });
+
+  frame.addEventListener('load', function(){
+    if (!awaitingResponse) return;
+    // A completed iframe navigation is the fallback acknowledgement.
+    // Allow the explicit Apps Script postMessage handler to run first.
+    window.setTimeout(function(){
+      if (awaitingResponse) {
+        showResult(true, 'Message sent', 'Thank you for getting in touch. Your message has been sent successfully.');
+      }
+    }, 300);
+  });
+
+  window.addEventListener('message', function(event){
+    if (event.source !== frame.contentWindow || !event.data || event.data.type !== 'portfolio-contact-result') return;
+    const ok = event.data.success === true;
+    showResult(ok, ok ? 'Message sent' : (event.data.title || 'Unable to send'),
+      event.data.message || (ok ? 'Thank you for getting in touch.' : 'Please try again later.'));
   });
 
   document.getElementById('modal-ok').addEventListener('click', function(){
