@@ -1,16 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" role="img" aria-labelledby="title desc">
 <title id="title">Shah ZAK. — IT Support &amp; M365 Admin</title>
-<desc id="desc">SZK monogram with navy S and K, teal Z, an orbital swoosh and pixel accents, beside the Shah ZAK wordmark.</desc>
-<rect width="1100" height="260" rx="28" fill="#fff"/>
-<!-- orbital strokes sit behind the letterforms and do not cross their faces -->
-<path d="M55 151 C115 55 224 18 326 43 C370 54 394 78 379 111 C369 79 335 69 296 72 C207 78 119 111 55 151Z" fill="#00a987"/>
-<path d="M38 190 C18 218 51 239 105 229 C164 219 219 195 266 171 C214 214 143 246 81 239 C29 233 13 210 38 190Z" fill="#00a987"/>
-<g font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="150" letter-spacing="-14">
-<text x="58" y="174" fill="#0b1730">S</text>
-<text x="150" y="174" fill="#00a987">Z</text>
-<text x="250" y="174" fill="#0b1730">K</text>
+<desc id="desc">Navy S and K with a teal Z, framed by clean teal orbital strokes and pixel accents, beside the Shah ZAK wordmark.</desc>
+<rect width="1100" height="260" rx="24" fill="#ffffff"/>
+<!-- Pixel motif -->
+<g fill="#00a987"><rect x="354" y="8" width="22" height="22"/><rect x="383" y="8" width="22" height="22"/><rect x="412" y="8" width="22" height="22"/><rect x="383" y="37" width="22" height="22"/></g>
+<!-- Upper orbit kept completely above the letterforms -->
+<path d="M45 101 C116 30 236 7 325 35 C354 44 372 62 374 82 C344 55 318 48 279 49 C190 49 108 72 45 101Z" fill="#00a987"/>
+<!-- Monogram: independent, unobscured letterforms -->
+<g font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900">
+<text x="48" y="190" font-size="142" fill="#0b1730">S</text>
+<text x="145" y="190" font-size="142" fill="#00a987">Z</text>
+<text x="252" y="190" font-size="142" fill="#0b1730">K</text>
 </g>
-<g fill="#00a987"><rect x="356" y="20" width="22" height="22"/><rect x="385" y="20" width="22" height="22"/><rect x="414" y="20" width="22" height="22"/><rect x="385" y="49" width="22" height="22"/></g>
+<!-- Lower orbit sits below the letters -->
+<path d="M36 202 C21 226 55 242 110 233 C170 224 225 203 272 183 C221 224 148 251 82 247 C33 244 12 224 36 202Z" fill="#00a987"/>
 <path d="M468 28V232" stroke="#00a987" stroke-width="3"/>
 <text x="520" y="145" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="700" fill="#0b1730">Shah</text>
 <text x="792" y="145" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="800" fill="#00a987">ZAK.</text>
