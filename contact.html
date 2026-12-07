@@ -37,6 +37,14 @@ textarea{min-height:150px;resize:vertical}
 .form-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
 .form-note{font-size:13px;color:var(--muted);margin:0}
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:13px}
+#contact-response{display:none;width:0;height:0;border:0}
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,8,18,.78)}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,440px);padding:30px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 80px #0009}
+.modal-icon{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#70e1c122;color:var(--accent);font-size:28px}
+.modal h2{margin:0 0 8px;font-size:24px}.modal p{margin:0;color:var(--muted)}
+.modal .btn{margin-top:22px;min-width:110px}
+.btn:disabled{opacity:.65;cursor:wait}
 @media(max-width:760px){nav{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.page{padding:45px 0}.contact-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
@@ -64,7 +72,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-a
 <section class="form-card" aria-labelledby="form-heading">
 <h2 id="form-heading">Send me a message</h2>
 <p class="form-intro">Fill in the details below. Your message will be sent directly to my inbox.</p>
-<form id="message-form" action="https://script.google.com/macros/s/AKfycbzR5Tfzsl5eMzDFzqL1JuKw93HrErVAm_8O-TODoKrJnD_xw94ZXzXh4SRS0ArgdUEPFw/exec" method="POST">
+<form id="message-form" action="https://script.google.com/macros/s/AKfycbzR5Tfzsl5eMzDFzqL1JuKw93HrErVAm_8O-TODoKrJnD_xw94ZXzXh4SRS0ArgdUEPFw/exec" method="POST" target="contact-response">
 <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-grid">
 <div class="field"><label for="visitor-name">Your name</label><input id="visitor-name" type="text" name="name" placeholder="How should I address you?" autocomplete="name" required></div>
@@ -75,10 +83,60 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);text-a
 </div>
 <div class="form-actions"><button class="btn" type="submit">Send message →</button><p class="form-note">Your email address will only be used to respond to your enquiry.</p></div>
 </form>
+<iframe id="contact-response" name="contact-response" title="Contact form response"></iframe>
 </section>
 </div>
 </main>
 <footer>© 2026 Shah Zubair Kirmani · Microsoft 365 &amp; IT Support</footer>
 </div>
+<div class="modal-backdrop" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-message">
+  <div class="modal">
+    <div class="modal-icon" id="result-icon" aria-hidden="true">✓</div>
+    <h2 id="result-title">Message sent</h2>
+    <p id="result-message">Thank you for getting in touch. Your message has been sent successfully.</p>
+    <button class="btn" id="modal-ok" type="button">OK</button>
+  </div>
+</div>
+<script>
+(function(){
+  const form = document.getElementById('message-form');
+  const frame = document.getElementById('contact-response');
+  const modal = document.getElementById('result-modal');
+  const title = document.getElementById('result-title');
+  const message = document.getElementById('result-message');
+  const icon = document.getElementById('result-icon');
+  const submit = form.querySelector('button[type="submit"]');
+  const originalLabel = submit.textContent;
+
+  form.addEventListener('submit', function(){
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+  });
+
+  window.addEventListener('message', function(event){
+    if (event.source !== frame.contentWindow || !event.data || event.data.type !== 'portfolio-contact-result') return;
+    const ok = event.data.success === true;
+    title.textContent = ok ? 'Message sent' : (event.data.title || 'Unable to send');
+    message.textContent = event.data.message || (ok ? 'Thank you for getting in touch.' : 'Please try again later.');
+    icon.textContent = ok ? '✓' : '!';
+    icon.style.color = ok ? 'var(--accent)' : '#fca5a5';
+    modal.classList.add('show');
+    document.getElementById('modal-ok').focus();
+    submit.disabled = false;
+    submit.textContent = originalLabel;
+  });
+
+  document.getElementById('modal-ok').addEventListener('click', function(){
+    window.location.href = 'contact.html';
+  });
+
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape' && modal.classList.contains('show')) {
+      // Keep the acknowledgement explicit; use the OK button to refresh.
+      event.preventDefault();
+    }
+  });
+})();
+</script>
 </body>
 </html>
