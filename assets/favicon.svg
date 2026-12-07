@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<rect width="128" height="128" rx="24" fill="#fff"/>
-<path d="M14 68C34 30 77 16 104 27c14 6 18 17 12 29-7-13-21-16-37-13C54 47 29 60 14 68Z" fill="#00a987"/>
-<path d="M13 84C8 101 28 110 51 102c19-6 35-17 49-29-17 22-44 37-68 34C13 104 4 94 13 84Z" fill="#00a987"/>
-<g font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="52" letter-spacing="-7"><text x="13" y="84" fill="#0b1730">S</text><text x="45" y="84" fill="#00a987">Z</text><text x="77" y="84" fill="#0b1730">K</text></g>
-<g fill="#00a987"><rect x="92" y="12" width="9" height="9"/><rect x="104" y="12" width="9" height="9"/><rect x="104" y="24" width="9" height="9"/></g>
+<rect width="128" height="128" rx="24" fill="#ffffff"/>
+<g fill="#00a987"><rect x="88" y="8" width="10" height="10"/><rect x="101" y="8" width="10" height="10"/><rect x="101" y="21" width="10" height="10"/></g>
+<path d="M10 48 C34 17 77 10 103 25 C113 31 117 40 114 48 C101 34 86 32 68 34 C43 36 23 43 10 48Z" fill="#00a987"/>
+<g font-family="Arial Black,Arial,sans-serif" font-weight="900"><text x="9" y="88" font-size="57" fill="#0b1730">S</text><text x="46" y="88" font-size="57" fill="#00a987">Z</text><text x="83" y="88" font-size="57" fill="#0b1730">K</text></g>
+<path d="M10 92 C7 108 27 117 52 108 C72 101 91 90 108 78 C87 103 59 119 33 117 C14 116 4 105 10 92Z" fill="#00a987"/>
 </svg>
