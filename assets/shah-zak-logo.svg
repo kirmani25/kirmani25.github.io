@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" role="img" aria-labelledby="title desc">
+<title id="title">Shah ZAK. — IT Support &amp; M365 Admin</title><desc id="desc">SZK monogram and Shah ZAK wordmark in navy and green.</desc>
+<rect x="5" y="5" width="1090" height="250" rx="34" fill="#fff"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="900" text-anchor="middle">
+<text x="205" y="174" font-size="150" fill="#0b1730" letter-spacing="-13">S</text>
+<text x="285" y="174" font-size="150" fill="#00a985" letter-spacing="-13">Z</text>
+<text x="365" y="174" font-size="150" fill="#0b1730" letter-spacing="-13">K</text>
+</g>
+<path d="M78 190 C112 82 235 38 337 65 C374 75 392 101 386 122 C369 91 336 88 303 91 C208 99 139 134 78 190Z" fill="#00a985"/>
+<path d="M54 190 C30 218 51 237 97 232 C157 226 211 206 254 184 C195 232 126 251 76 243 C27 236 13 212 54 190Z" fill="#00a985"/>
+<g fill="#00a985"><rect x="357" y="32" width="22" height="22"/><rect x="386" y="32" width="22" height="22"/><rect x="386" y="61" width="22" height="22"/><rect x="415" y="32" width="22" height="22"/></g>
+<path d="M468 38V222" stroke="#00a985" stroke-width="3"/>
+<text x="515" y="147" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="700" fill="#0b1730">Shah</text>
+<text x="790" y="147" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="800" fill="#00a985">ZAK.</text>
+<text x="520" y="196" font-family="Arial,Helvetica,sans-serif" font-size="30" letter-spacing="7" font-weight="600" fill="#0b1730">IT SUPPORT &amp; M365 ADMIN</text>
+</svg>
