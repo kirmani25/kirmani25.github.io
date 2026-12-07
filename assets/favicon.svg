@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="26" fill="#fff"/>
+<path d="M14 82C28 38 68 20 101 31c12 4 17 13 15 22-10-12-23-12-36-10C52 47 29 63 14 82Z" fill="#00a985"/>
+<path d="M13 87C4 103 22 112 43 106c17-4 33-12 46-22-17 19-42 31-62 27C8 107 2 97 13 87Z" fill="#00a985"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="53" text-anchor="middle"><text x="40" y="83" fill="#0b1730">S</text><text x="67" y="83" fill="#00a985">Z</text><text x="94" y="83" fill="#0b1730">K</text></g>
+</svg>
