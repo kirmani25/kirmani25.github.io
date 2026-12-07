@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <rect width="128" height="128" rx="24" fill="#ffffff"/>
-<g fill="#00a987"><rect x="91" y="5" width="9" height="9"/><rect x="103" y="5" width="9" height="9"/><rect x="103" y="17" width="9" height="9"/></g>
-<path d="M8 31 C36 7 80 3 107 19 C115 24 120 30 122 35 C109 25 94 21 75 21 C49 20 25 25 8 31Z" fill="#00a987"/>
+<g fill="#00a987"><rect x="93" y="4" width="9" height="9"/><rect x="105" y="4" width="9" height="9"/><rect x="105" y="16" width="9" height="9"/></g>
+<path d="M8 34 C34 10 74 5 93 18 C99 22 103 27 106 33 C87 22 68 19 49 21 C30 23 17 29 8 34Z" fill="#00a987"/>
 <g font-family="Arial Black,Arial,sans-serif" font-weight="900"><text x="8" y="86" font-size="54" fill="#0b1730">S</text><text x="47" y="86" font-size="54" fill="#00a987">Z</text><text x="86" y="86" font-size="54" fill="#0b1730">K</text></g>
-<path d="M8 96 C4 111 24 120 51 113 C75 107 96 96 119 81 C96 108 64 123 35 121 C15 120 3 109 8 96Z" fill="#00a987"/>
+<path d="M8 99 C4 115 24 125 51 119 C75 113 96 102 119 92 C96 116 64 127 35 125 C15 124 3 112 8 99Z" fill="#00a987"/>
 </svg>
