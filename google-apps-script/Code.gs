@@ -70,13 +70,17 @@ function clean_(value, maxLength) {
 function page_(title, message, isError) {
   const safeTitle = escapeHtml_(title);
   const safeMessage = escapeHtml_(message);
-  const color = isError ? '#fca5a5' : '#70e1c1';
+  const success = !isError;
+  const payload = JSON.stringify({
+    type: 'portfolio-contact-result',
+    success: success,
+    title: title,
+    message: message
+  });
   const html = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<title>' + safeTitle + ' | Shah ZAK.</title><style>' +
-    'body{margin:0;background:#0b1020;color:#f4f7ff;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}' +
-    'main{max-width:560px;background:#121a2d;border:1px solid #26334d;border-radius:16px;padding:32px}' +
-    'h1{color:' + color + ';margin-top:0}p{color:#aab5ca}.btn{display:inline-block;margin-top:16px;padding:11px 18px;background:#70e1c1;color:#07151a;text-decoration:none;border-radius:8px;font-weight:700}' +
-    '</style></head><body><main><h1>' + safeTitle + '</h1><p>' + safeMessage + '</p><a class="btn" href="' + SITE_URL + '">Return to portfolio</a></main></body></html>';
+    '<title>' + safeTitle + ' | Shah ZAK.</title></head><body>' +
+    '<script>window.parent.postMessage(' + payload + ', "*");<\\/script>' +
+    '<p>' + safeMessage + '</p></body></html>';
   return HtmlService.createHtmlOutput(html);
 }
 
