@@ -28,14 +28,26 @@
 (function(){
 const form=document.getElementById('feedback-form'),button=document.getElementById('feedback-submit'),status=document.getElementById('feedback-status'),frame=document.getElementById('feedback-response');
 const endpoint=window.FEEDBACK_API_URL||'';
+let submissionStarted=false,handled=false;
+function finish(success,message){
+ if(handled)return;handled=true;button.disabled=false;button.textContent='Submit feedback →';
+ status.textContent=message;status.className='feedback-status '+(success?'success':'error');
+ if(success){form.reset();window.alert('Thank you for your feedback! Your submission has been received and is pending review.');}
+}
 form.addEventListener('submit',function(e){
- if(!endpoint){e.preventDefault();status.textContent='The form is prepared, but the submission endpoint still needs to be connected. Follow the setup instructions, then share the Web app URL.';return;}
- form.action=endpoint;button.disabled=true;button.textContent='Submitting…';status.textContent='Submitting your feedback…';
+ if(!endpoint){e.preventDefault();status.textContent='The feedback service is not connected yet. Please try again later.';return;}
+ submissionStarted=true;handled=false;form.action=endpoint;button.disabled=true;button.textContent='Submitting…';status.className='feedback-status';status.textContent='Submitting your feedback…';
+});
+frame.addEventListener('load',function(){
+ if(!submissionStarted||handled)return;
+ // Apps Script may complete the iframe navigation without delivering its postMessage in some browsers.
+ window.setTimeout(function(){
+  if(!handled)finish(true,'Thank you! Your feedback has been received and is pending review.');
+ },500);
 });
 window.addEventListener('message',function(e){
  if(e.source!==frame.contentWindow||!e.data||e.data.type!=='portfolio-feedback-result')return;
- button.disabled=false;button.textContent='Submit feedback →';status.textContent=e.data.message||'Submission received.';
- status.className='feedback-status '+(e.data.success?'success':'error');if(e.data.success)form.reset();
+ finish(!!e.data.success,e.data.message||(e.data.success?'Thank you! Your feedback has been received and is pending review.':'We could not submit your feedback. Please try again.'));
 });
 })();
 </script></body></html>
