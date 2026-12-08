@@ -7,5 +7,24 @@
 <article class="card job"><div class="job-top"><div><div class="kicker">IT Infrastructure Management</div><h2>Akamai Technologies · Bangalore</h2></div><div class="job-date">2013 – 2015</div></div><p>Worked as a Helpdesk Administrator supporting enterprise Windows and macOS environments. Responsibilities included end-user troubleshooting, onboarding and offboarding, access support, hardware warranty coordination, vendor communication and infrastructure-related tasks.</p><div><span class="tag">Enterprise helpdesk</span><span class="tag">Windows &amp; macOS</span><span class="tag">User lifecycle</span></div></article>
 <article class="card job"><div class="job-top"><div><div class="kicker">Earlier experience</div><h2>IBM India Pvt Ltd</h2></div><div class="job-date">Earlier role</div></div><p>Earlier helpdesk and systems administration experience in an enterprise IT environment, contributing to the foundation of my user support and infrastructure operations background.</p></article>
 </div></section>
-<section class="wrap section"><div class="card"><div class="eyebrow">CLIENT FEEDBACK</div><h2 class="section-title">A place for verified client reviews</h2><p class="review-note">I’ll add client testimonials here once the wording and permission to publish are confirmed. This keeps the portfolio authentic and avoids presenting invented or unattributed reviews.</p></div></section>
+<section class="wrap section client-feedback-section" id="client-feedback">
+<div class="feedback-heading"><div><div class="eyebrow">CLIENT FEEDBACK</div><h2 class="section-title">What clients say</h2><p class="feedback-subtitle">Reviews are shared only with permission and after approval.</p></div><a class="btn secondary" href="feedback.html">Leave feedback ↗</a></div>
+<div class="card review-carousel" id="review-carousel" aria-live="polite"><div class="review-loading" id="review-content">Approved reviews will appear here after the feedback system is connected.</div><div class="review-controls" id="review-controls" hidden><button type="button" id="review-prev" aria-label="Previous review">←</button><span id="review-count"></span><button type="button" id="review-next" aria-label="Next review">→</button></div></div>
+</section>
+<script src="feedback-config.js"></script>
+<script>
+(function(){
+const root=document.getElementById('review-carousel'),content=document.getElementById('review-content'),controls=document.getElementById('review-controls'),count=document.getElementById('review-count');
+if(!root||!window.FEEDBACK_API_URL){return;}
+let reviews=[],index=0,timer=null;
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){const r=reviews[index];if(!r)return;content.innerHTML='<div class="review-stars">'+('★'.repeat(Math.max(0,Math.min(10,Number(r.rating)))))+' <span>'+Number(r.rating)+'/10</span></div><blockquote>“'+esc(r.comments)+'”</blockquote><div class="review-attribution"><strong>'+esc(r.name)+'</strong>'+(r.company?' · '+esc(r.company):'')+'<small>'+esc(r.service)+'</small></div>';count.textContent=(index+1)+' / '+reviews.length;}
+function restart(){if(timer)clearInterval(timer);if(reviews.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{index=(index+1)%reviews.length;render();},9000);}
+function move(n){index=(index+n+reviews.length)%reviews.length;render();restart();}
+document.getElementById('review-prev').addEventListener('click',()=>move(-1));document.getElementById('review-next').addEventListener('click',()=>move(1));
+root.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);});root.addEventListener('mouseleave',restart);
+window.feedbackReviewsLoaded=function(data){reviews=(data&&Array.isArray(data.reviews)?data.reviews:[]).filter(r=>r&&r.name&&r.comments&&Number(r.rating)>=1&&Number(r.rating)<=10);if(!reviews.length){content.textContent='No approved client reviews have been published yet. You can leave feedback using the button above.';return;}controls.hidden=reviews.length<2;render();restart();};
+const s=document.createElement('script');s.src=window.FEEDBACK_API_URL+(window.FEEDBACK_API_URL.includes('?')?'&':'?')+'callback=feedbackReviewsLoaded&_='+Date.now();s.onerror=()=>{content.textContent='Client reviews could not be loaded right now.';};document.head.appendChild(s);
+})();
+</script>
 </main><footer><div class="wrap footer-inner"><span>© 2026 Shah Zubair Kirmani · Microsoft 365 &amp; IT Support</span><span>India-based · Supporting distributed teams and US clients</span></div></footer></body></html>
