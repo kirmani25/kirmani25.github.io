@@ -23,16 +23,21 @@
 </form><iframe id="feedback-response" name="feedback-response" title="Feedback submission response"></iframe><div class="feedback-status" id="feedback-status" role="status" aria-live="polite"></div></section>
 <p class="feedback-back"><a href="experience.html">← Back to professional experience</a></p></main>
 <footer><div class="wrap footer-inner"><span>© 2026 Shah Zubair Kirmani</span><span>Microsoft 365 · IT Support · Systems Administration</span></div></footer>
+<div class="modal-backdrop" id="feedback-result-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-result-title" aria-describedby="feedback-result-message"><div class="modal"><div class="modal-icon" id="feedback-result-icon" aria-hidden="true">✓</div><h2 id="feedback-result-title">Feedback received</h2><p id="feedback-result-message">Thank you for sharing your feedback. It is pending review.</p><button class="btn" id="feedback-modal-ok" type="button">OK</button></div></div>
 <script src="feedback-config.js"></script>
 <script>
 (function(){
-const form=document.getElementById('feedback-form'),button=document.getElementById('feedback-submit'),status=document.getElementById('feedback-status'),frame=document.getElementById('feedback-response');
+const form=document.getElementById('feedback-form'),button=document.getElementById('feedback-submit'),status=document.getElementById('feedback-status'),frame=document.getElementById('feedback-response'),modal=document.getElementById('feedback-result-modal'),title=document.getElementById('feedback-result-title'),message=document.getElementById('feedback-result-message'),icon=document.getElementById('feedback-result-icon');
 const endpoint=window.FEEDBACK_API_URL||'';
 let submissionStarted=false,handled=false;
-function finish(success,message){
+function showResult(success,msg){
  if(handled)return;handled=true;button.disabled=false;button.textContent='Submit feedback →';
- status.textContent=message;status.className='feedback-status '+(success?'success':'error');
- if(success){form.reset();window.alert('Thank you for your feedback! Your submission has been received and is pending review.');}
+ status.textContent='';status.className='feedback-status';
+ title.textContent=success?'Feedback received':'Unable to submit feedback';
+ message.textContent=msg||(success?'Thank you for sharing your feedback. It has been received and is pending review.':'Please try again later.');
+ icon.textContent=success?'✓':'!';icon.style.color=success?'var(--mint)':'#fca5a5';
+ if(success)form.reset();
+ modal.classList.add('show');document.getElementById('feedback-modal-ok').focus();
 }
 form.addEventListener('submit',function(e){
  if(!endpoint){e.preventDefault();status.textContent='The feedback service is not connected yet. Please try again later.';return;}
@@ -40,14 +45,13 @@ form.addEventListener('submit',function(e){
 });
 frame.addEventListener('load',function(){
  if(!submissionStarted||handled)return;
- // Apps Script may complete the iframe navigation without delivering its postMessage in some browsers.
- window.setTimeout(function(){
-  if(!handled)finish(true,'Thank you! Your feedback has been received and is pending review.');
- },500);
+ window.setTimeout(function(){if(!handled)showResult(true,'Thank you for your feedback! Your submission has been received and is pending review.');},500);
 });
 window.addEventListener('message',function(e){
  if(e.source!==frame.contentWindow||!e.data||e.data.type!=='portfolio-feedback-result')return;
- finish(!!e.data.success,e.data.message||(e.data.success?'Thank you! Your feedback has been received and is pending review.':'We could not submit your feedback. Please try again.'));
+ showResult(!!e.data.success,e.data.message);
 });
+document.getElementById('feedback-modal-ok').addEventListener('click',function(){modal.classList.remove('show');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('show'))modal.classList.remove('show');});
 })();
 </script></body></html>
