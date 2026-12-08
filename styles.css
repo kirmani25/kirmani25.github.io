@@ -148,3 +148,14 @@ body:not(.home-page)::after{content:"";position:fixed;z-index:-1;pointer-events:
 .contact-form-card .hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important}
 @media(max-width:850px){.contact-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;margin-top:36px}.page-contact .contact-page h1{font-size:42px}}
 @media(max-width:620px){.page-contact .contact-page{padding:34px 0 48px}.page-contact .contact-page h1{font-size:38px}.contact-layout{grid-template-columns:1fr;margin-top:28px}.contact-layout>.card{padding:20px}.contact-form-card .form-grid{grid-template-columns:1fr}.contact-form-card .field.full{grid-column:auto}}
+
+
+/* Contact submission confirmation dialog */
+.modal-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(2,8,20,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal-backdrop.show{display:flex}
+.modal-backdrop .modal{width:min(100%,440px);margin:auto;padding:30px 28px 26px;border:1px solid #2d4966;border-radius:18px;background:linear-gradient(145deg,#14243c,#0c182b);box-shadow:0 28px 90px rgba(0,0,0,.55);text-align:center;color:var(--text)}
+.modal-backdrop .modal-icon{width:54px;height:54px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:rgba(67,230,193,.12);border:1px solid rgba(67,230,193,.35);color:var(--mint);font-size:28px;font-weight:800}
+.modal-backdrop .modal h2{margin:0 0 10px;font-size:24px;line-height:1.2;letter-spacing:-.03em;color:var(--text)}
+.modal-backdrop .modal p{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.65}
+.modal-backdrop .modal .btn{min-width:110px;justify-content:center;border:0;cursor:pointer}
+body:has(.modal-backdrop.show){overflow:hidden}
