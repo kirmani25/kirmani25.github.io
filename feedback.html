@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Feedback | Shah ZAK.</title><meta name="description" content="Share feedback about IT support and Microsoft 365 services.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body class="page-feedback">
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/szk-mark.png" alt="SZK mark"><span><span class="brand-name">Shah <span>ZAK.</span></span><small>IT SUPPORT &amp; MICROSOFT 365 ADMIN</small></span></a>
+<nav class="navlinks"><a href="index.html">Home</a><a href="about.html">About</a><a href="experience.html">Experience</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="expertise.html">Expertise</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav><a class="hire" href="contact.html">Hire me ↗</a></div></header>
+<main class="wrap feedback-page"><div class="eyebrow">CLIENT FEEDBACK</div><h1>How was your experience?</h1>
+<p class="lead">Your feedback helps me improve the support and services I provide. Submissions are reviewed before anything is published on this portfolio.</p>
+<section class="card feedback-card"><h2>Share your feedback</h2><p class="feedback-intro">Your email is kept private and is never displayed publicly.</p>
+<form id="feedback-form" action="FEEDBACK_WEB_APP_URL" method="POST" target="feedback-response">
+<input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="form-grid">
+<div class="field"><label for="client-name">Your name *</label><input id="client-name" name="client_name" maxlength="100" required autocomplete="name" placeholder="Your name"></div>
+<div class="field"><label for="client-email">Email address * (private)</label><input id="client-email" name="email" type="email" maxlength="160" required autocomplete="email" placeholder="you@company.com"></div>
+<div class="field full"><label for="service-type">Service received *</label><select id="service-type" name="service_type" required><option value="">Select a service</option><option>Microsoft 365 administration</option><option>Remote IT support / Helpdesk</option><option>Email migration &amp; security</option><option>Cloud infrastructure &amp; VMware</option><option>IT consulting / Other</option></select></div>
+<div class="field"><label for="company-name">Company name</label><input id="company-name" name="company" maxlength="140" placeholder="Company / organization"></div>
+<div class="field"><label for="company-website">Company website</label><input id="company-website" name="company_website" type="url" maxlength="300" placeholder="https://example.com"></div>
+<div class="field full"><label for="rating">Your rating * (1–10)</label><select id="rating" name="rating" required><option value="">Choose a rating</option><option value="1">1 / 10</option><option value="2">2 / 10</option><option value="3">3 / 10</option><option value="4">4 / 10</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option><option value="10">10 / 10</option></select></div>
+<div class="field full"><label for="comments">Your comments *</label><textarea id="comments" name="comments" minlength="10" maxlength="2000" required placeholder="Tell me about your experience working with me..."></textarea></div>
+<div class="field full consent-field"><label><input type="checkbox" name="publish_consent" value="yes" required> I give permission for my name, company (if provided), service type, rating and comments to be published on this portfolio if approved. My email address will remain private. *</label></div>
+</div><div class="form-actions"><button class="btn" id="feedback-submit" type="submit">Submit feedback →</button><p class="form-note">Submissions remain private until approved. Please do not include passwords or sensitive information.</p></div>
+</form><iframe id="feedback-response" name="feedback-response" title="Feedback submission response"></iframe><div class="feedback-status" id="feedback-status" role="status" aria-live="polite"></div></section>
+<p class="feedback-back"><a href="experience.html">← Back to professional experience</a></p></main>
+<footer><div class="wrap footer-inner"><span>© 2026 Shah Zubair Kirmani</span><span>Microsoft 365 · IT Support · Systems Administration</span></div></footer>
+<script>
+(function(){
+const form=document.getElementById('feedback-form'),button=document.getElementById('feedback-submit'),status=document.getElementById('feedback-status'),frame=document.getElementById('feedback-response');
+const endpoint='FEEDBACK_WEB_APP_URL';
+form.addEventListener('submit',function(e){
+ if(endpoint==='FEEDBACK_WEB_APP_URL'){e.preventDefault();status.textContent='The form is prepared, but the submission endpoint still needs to be connected. Follow the setup instructions, then share the Web app URL.';return;}
+ form.action=endpoint;button.disabled=true;button.textContent='Submitting…';status.textContent='Submitting your feedback…';
+});
+window.addEventListener('message',function(e){
+ if(e.source!==frame.contentWindow||!e.data||e.data.type!=='portfolio-feedback-result')return;
+ button.disabled=false;button.textContent='Submit feedback →';status.textContent=e.data.message||'Submission received.';
+ status.className='feedback-status '+(e.data.success?'success':'error');if(e.data.success)form.reset();
+});
+})();
+</script></body></html>
