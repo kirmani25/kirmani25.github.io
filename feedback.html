@@ -8,7 +8,7 @@
 <main class="wrap feedback-page"><div class="eyebrow">CLIENT FEEDBACK</div><h1>How was your experience?</h1>
 <p class="lead">Your feedback helps me improve the support and services I provide. Submissions are reviewed before anything is published on this portfolio.</p>
 <section class="card feedback-card"><h2>Share your feedback</h2><p class="feedback-intro">Your email is kept private and is never displayed publicly.</p>
-<form id="feedback-form" action="FEEDBACK_WEB_APP_URL" method="POST" target="feedback-response">
+<form id="feedback-form" action="#" method="POST" target="feedback-response">
 <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-grid">
 <div class="field"><label for="client-name">Your name *</label><input id="client-name" name="client_name" maxlength="100" required autocomplete="name" placeholder="Your name"></div>
@@ -23,12 +23,13 @@
 </form><iframe id="feedback-response" name="feedback-response" title="Feedback submission response"></iframe><div class="feedback-status" id="feedback-status" role="status" aria-live="polite"></div></section>
 <p class="feedback-back"><a href="experience.html">← Back to professional experience</a></p></main>
 <footer><div class="wrap footer-inner"><span>© 2026 Shah Zubair Kirmani</span><span>Microsoft 365 · IT Support · Systems Administration</span></div></footer>
+<script src="feedback-config.js"></script>
 <script>
 (function(){
 const form=document.getElementById('feedback-form'),button=document.getElementById('feedback-submit'),status=document.getElementById('feedback-status'),frame=document.getElementById('feedback-response');
-const endpoint='FEEDBACK_WEB_APP_URL';
+const endpoint=window.FEEDBACK_API_URL||'';
 form.addEventListener('submit',function(e){
- if(endpoint==='FEEDBACK_WEB_APP_URL'){e.preventDefault();status.textContent='The form is prepared, but the submission endpoint still needs to be connected. Follow the setup instructions, then share the Web app URL.';return;}
+ if(!endpoint){e.preventDefault();status.textContent='The form is prepared, but the submission endpoint still needs to be connected. Follow the setup instructions, then share the Web app URL.';return;}
  form.action=endpoint;button.disabled=true;button.textContent='Submitting…';status.textContent='Submitting your feedback…';
 });
 window.addEventListener('message',function(e){
