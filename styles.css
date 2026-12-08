@@ -211,3 +211,9 @@ body:has(.modal-backdrop.show){overflow:hidden}
 
 /* Five-star gold display for client ratings (source rating remains out of 10). */
 .review-stars .review-star{display:inline-block;color:#facc15;font-size:19px;line-height:1;letter-spacing:0}.review-stars .review-star.empty{color:rgba(250,204,21,.24)}.review-stars .review-star.half{background:linear-gradient(90deg,#facc15 50%,rgba(250,204,21,.24) 50%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.review-stars .review-score{color:var(--muted);font-size:12px;letter-spacing:0;margin-left:4px}
+
+/* Force text-glyph gold stars; prevent browser emoji coloring and inherited review styles. */
+.review-stars .review-star{font-family:Arial,Helvetica,sans-serif!important;color:#FFD700!important;-webkit-text-fill-color:#FFD700!important;font-variant-emoji:text!important}
+.review-stars .review-star.empty{color:rgba(255,215,0,.25)!important;-webkit-text-fill-color:rgba(255,215,0,.25)!important}
+.review-stars .review-star.half{background:linear-gradient(90deg,#FFD700 50%,rgba(255,215,0,.25) 50%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.review-stars .review-score{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
