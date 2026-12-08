@@ -82,5 +82,5 @@ function result(success, message) {
     success: success,
     message: message || (success ? 'Thank you. Your feedback is received and pending review.' : 'Please check your details and try again.')
   });
-  return HtmlService.createHtmlOutput('<!doctype html><html><body><script>parent.postMessage(' + payload + ', "*");</script>Submission received.</body></html>');
+  return HtmlService.createHtmlOutput('<!doctype html><html><body><script>parent.postMessage(' + payload + ', "*").setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);</script>Submission received.</body></html>')
 }
